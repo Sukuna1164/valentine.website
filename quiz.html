@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How Well Do You Know Us 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Celebration hearts -->
+  <div class="celebration"></div>
+
+  <!-- Quiz background -->
+  <div class="quiz-bg">
+    <div class="quiz-card">
+      <h1 class="quiz-title">How well do you know us? 😏</h1>
+
+      <p id="question" class="quiz-question"></p>
+
+      <div id="options" class="quiz-options"></div>
+
+      <p id="quiz-msg" class="quiz-msg"></p>
+
+      <button id="nextBtn" class="next-btn hidden" onclick="nextQuestion()">
+        Next 💕
+      </button>
+    </div>
+  </div>
+
+<script>
+  let step = 0;
+
+  const questionEl = document.getElementById("question");
+  const optionsEl = document.getElementById("options");
+  const msgEl = document.getElementById("quiz-msg");
+  const nextBtn = document.getElementById("nextBtn");
+
+  const questions = [
+    {
+      q: "What makes me smile the most?",
+      options: [
+        "🥰 Seeing you happy",
+        "👀 Getting lost in your eyes",
+        "🤍 Your voice",
+        "💕 All of the above"
+      ],
+      correct: 3,
+      msg: "Correct answer is always you, boo boo 💗"
+    },
+    {
+      q: "What do I see when I look into your eyes?",
+      options: [
+        "👀 Just a pretty face",
+        "✨ My happiness",
+        "🏡 A safe place",
+        "♾️ My future"
+      ],
+      correct: 3,
+      msg: "I get lost in your eyes every single time… and honestly, I never want to be found 💕"
+    },
+    {
+      q: "When do I fall in love with you all over again?",
+      options: [
+        "💌 When you smile at me",
+        "🌙 When you comfort me",
+        "👀 When I look into your eyes",
+        "🕰️ Every single moment with you"
+      ],
+      correct: 3,
+      msg: "Loving you isn’t a choice anymore… it’s just who I am 💗"
+    }
+  ];
+
+  loadQuestion();
+
+  function loadQuestion() {
+    const current = questions[step];
+    questionEl.innerText = current.q;
+    optionsEl.innerHTML = "";
+    msgEl.innerText = "";
+    msgEl.classList.remove("soft-heartbeat");
+    nextBtn.classList.add("hidden");
+
+    current.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.onclick = () => checkAnswer(i);
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(index) {
+    const current = questions[step];
+    if (index === current.correct) {
+      msgEl.innerText = current.msg;
+      msgEl.classList.add("soft-heartbeat");
+      celebrate();
+      nextBtn.classList.remove("hidden");
+    } else {
+      msgEl.innerText = "Hmm… try again boo boo 😏";
+    }
+  }
+
+  function nextQuestion() {
+    step++;
+    if (step < questions.length) {
+      loadQuestion();
+    } else {
+      surpriseEnd();
+    }
+  }
+
+  function surpriseEnd() {
+    questionEl.innerText = "Do you think this is the end? 😏";
+    optionsEl.innerHTML = `
+      <button onclick="fakeEnd()">Yes 🫣</button>
+      <button onclick="fakeEnd()">Maybe 👀</button>
+      <button onclick="realEnd()">No 😌</button>
+    `;
+    msgEl.innerText = "";
+    nextBtn.classList.add("hidden");
+  }
+
+  function fakeEnd() {
+    msgEl.innerText = "Nope 😌 I still have one last thing for you, boo boo 💗";
+    celebrate();
+  }
+
+  function realEnd() {
+  const overlay = document.getElementById("transitionOverlay");
+  overlay.classList.add("active");
+
+  setTimeout(() => {
+    window.location.href = "tease.html";
+  }, 2500);
+}
+
+  /* Celebration */
+  function celebrate() {
+    const container = document.querySelector(".celebration");
+    const hearts = ["💗","💕","💖"];
+
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement("span");
+      span.className = "confetti";
+      span.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.fontSize = Math.random() * 10 + 18 + "px";
+      span.style.animationDuration = Math.random() * 1.5 + 2.5 + "s";
+      container.appendChild(span);
+
+      setTimeout(() => span.remove(), 4000);
+    }
+  }
+</script>
+<div id="transitionOverlay">
+  <div class="transition-text">
+    One last surprise for you, boo boo 💕
+  </div>
+</div>
+</body>
+</html>

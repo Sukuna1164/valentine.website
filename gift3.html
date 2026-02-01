@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gift 3 💕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="gift3-bg">
+    <div class="countdown-card">
+      <div id="number" class="count-number">5</div>
+       <div class="petals">
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+</div>
+
+      <p id="text" class="count-text">
+        Things I love about you 💗
+      </p>
+
+      <button id="nextBtn" class="next-btn">Next</button>
+    </div>
+  </div>
+
+  <script>
+  let step = 5;
+
+  const number = document.getElementById("number");
+  const text = document.getElementById("text");
+  const button = document.getElementById("nextBtn");
+
+  const messages = {
+    5: "The way you stand by me in every situation, no matter how hard it gets. ",
+    4: "You deserve to be treated with nothing but love, care, and respect.",
+    3: "The pure and genuine love you give me, without expecting anything back.",
+    2: "The way I smile without realizing it, every time I see you.",
+    1: "The way I get lost in your eyes and forget about everything else."
+  };
+
+  button.addEventListener("click", () => {
+    if (step > 1) {
+      step--;
+      number.innerText = step;
+      number.classList.remove("heartbeat");
+      text.innerText = messages[step];
+    } 
+    else if (step === 1) {
+      number.innerText = "💗";
+      number.classList.add("heartbeat");   // ❤️ heartbeat here
+      text.innerText = "And that’s why loving you feels so right — today, tomorrow, and always boo boo 💗💗💗.";
+      button.innerText = "Next 💕";
+      button.onclick = () => {
+        window.location.href = "gifts.html";
+      };
+      step = 0;
+    }
+  });
+</script>
+<div class="flower-shower"></div>
+</body>
+</html>
