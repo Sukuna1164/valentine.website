@@ -1539,3 +1539,14 @@ body::before {
 .final-btn:active {
   transform: scale(0.96);
 }
+.final-message,
+.final-text {
+  color: #ff4f9a;              /* stronger pink */
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.6;
+  text-shadow: 
+    0 2px 8px rgba(255, 79, 154, 0.35),
+    0 0 2px rgba(255,255,255,0.8);
+}
